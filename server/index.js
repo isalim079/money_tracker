@@ -39,6 +39,11 @@ const userSchema = new mongoose.Schema({
 const Category = mongoose.model('Category', categorySchema);
 const User = mongoose.model('User', userSchema);
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'Money Tracker API is running' });
+});
+
 // Health Check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
@@ -150,12 +155,5 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// Start Server
-const PORT = 5000;
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`
-╔════════════════════════════════╗
-║  💰 Server Running on :${PORT}    ║
-╚════════════════════════════════╝
-  `);
-});
+// Start Server (Vercel serverless export)
+module.exports = app;
