@@ -1,11 +1,14 @@
 const mongoose = require('mongoose');
+const fs = require('fs');
+const path = require('path');
 
 const MONGODB_URI = 'mongodb+srv://expense_tracker:vYSAtPAXgim0rKOS@cluster0.sja1kis.mongodb.net/money_tracker';
 
 const categorySchema = new mongoose.Schema({
   name: String,
   icon: String,
-  color: String
+  color: String,
+  animatedJson: Object
 });
 
 const Category = mongoose.model('Category', categorySchema);
@@ -13,12 +16,12 @@ const userSchema = new mongoose.Schema({ username: { type: String, unique: true 
 const User = mongoose.model('User', userSchema);
 
 const defaultCategories = [
-  { name: 'Food', icon: 'restaurant', color: '#ef4444' },
-  { name: 'Transport', icon: 'car', color: '#f59e0b' },
-  { name: 'Shopping', icon: 'cart', color: '#10b981' },
-  { name: 'Bills', icon: 'document-text', color: '#3b82f6' },
-  { name: 'Entertainment', icon: 'game-controller', color: '#8b5cf6' },
-  { name: 'Health', icon: 'fitness', color: '#ec4899' },
+  { name: 'Food', icon: '', color: '#ef4444', animatedJson: JSON.parse(fs.readFileSync(path.join(__dirname, 'json', 'food.json'), 'utf8')) },
+  { name: 'Transport', icon: '', color: '#f59e0b', animatedJson: JSON.parse(fs.readFileSync(path.join(__dirname, 'json', 'transport.json'), 'utf8')) },
+  { name: 'Shopping', icon: '', color: '#10b981', animatedJson: JSON.parse(fs.readFileSync(path.join(__dirname, 'json', 'shopping.json'), 'utf8')) },
+  { name: 'Bills', icon: '', color: '#3b82f6', animatedJson: JSON.parse(fs.readFileSync(path.join(__dirname, 'json', 'bills.json'), 'utf8')) },
+  { name: 'Entertainment', icon: '', color: '#8b5cf6', animatedJson: JSON.parse(fs.readFileSync(path.join(__dirname, 'json', 'entertainment.json'), 'utf8')) },
+  { name: 'Restaurant', icon: '', color: '#ec4899', animatedJson: JSON.parse(fs.readFileSync(path.join(__dirname, 'json', 'restaurant.json'), 'utf8')) },
 ];
 
 async function seed() {
